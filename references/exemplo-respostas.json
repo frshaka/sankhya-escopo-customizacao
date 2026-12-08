@@ -1,0 +1,74 @@
+{
+  "projeto": "Importação de Números de Série via XML",
+  "cliente": "Comercial Exemplo Ltda",
+  "versao": "1.0",
+  "data": "07/12/2026",
+  "responsavel": {
+    "nome": "Nome Sobrenome",
+    "email": "nome.sobrenome@sankhya.com.br",
+    "telefone": "(11) 99999-9999"
+  },
+  "historico": [
+    {"versao": "1.0", "data": "07/12/2026", "autor": "Nome Sobrenome", "descricao": "Criação do documento."}
+  ],
+  "parceiro": {"codigo": "12345", "nome": "Comercial Exemplo Ltda"},
+  "negocio": [
+    "Distribuidora de equipamentos eletrônicos com venda para varejo e assistência técnica."
+  ],
+  "demanda": [
+    "Automatizar a entrada dos números de série na compra, lendo-os do XML da NF-e do fornecedor.",
+    "Problema atual:",
+    "- A digitação manual dos números de série gera erros e falhas no controle de estoque.",
+    "- Notas com centenas de itens levam horas para serem conferidas."
+  ],
+  "personalizacao_existente": {
+    "possui": "Não",
+    "qual": "Não se aplica",
+    "id_solicitacao": "Não se aplica"
+  },
+  "processo_atual": [
+    "O operador importa o XML no Portal de Importação, confirma a nota e digita cada número de série na aba Controle do item."
+  ],
+  "nativo_nao_atende": [
+    "Foi testada a importação nativa de XML (TOP 1100, parâmetro de controle por série ativo). O nativo não lê a tag de rastreabilidade do fornecedor, que envia as séries em infAdProd.",
+    "- Resultado obtido: itens importados sem série.",
+    "- Resultado esperado: séries gravadas no controle de cada item da nota."
+  ],
+  "solucao": {
+    "descricao": [
+      "Ao importar o XML, o sistema deve extrair as séries do campo infAdProd e gravá-las automaticamente no controle de cada item."
+    ],
+    "integracao": null,
+    "regra_negocio": [
+      "Bloquear a confirmação da nota se a quantidade de séries lidas divergir da quantidade do item.",
+      "- Exibir mensagem informando item e divergência."
+    ]
+  },
+  "beneficios": [
+    "- Operacional: eliminação da digitação manual e redução de erros.",
+    "- Gerencial: estoque por série confiável para garantia e assistência."
+  ],
+  "observacoes": [
+    "Layout do XML do fornecedor anexado ao chamado."
+  ],
+  "plataforma": {
+    "plataforma_personalizacao": "Não",
+    "editor_dashboard": "Sim — 2 usuários",
+    "dashviewer": "Não",
+    "formviewer": "Não"
+  },
+  "acesso": {
+    "forma": "Sankhya Cloud",
+    "producao": "https://cliente.sankhyacloud.com.br — usuário CONSULTOR; senha enviada por canal seguro",
+    "teste": "https://cliente-teste.sankhyacloud.com.br — usuário A definir; senha enviada por canal seguro",
+    "banco": "Enviadas por canal seguro"
+  },
+  "contatos": [
+    {"papel": "Usuário chave do processo", "nome": "Fulano", "email": "fulano@cliente.com.br"},
+    {"papel": "Consultor Funcional", "nome": "Beltrano", "email": "beltrano@sankhya.com.br"},
+    {"papel": "Consultor Técnico", "nome": "Ciclano", "email": "ciclano@sankhya.com.br"},
+    {"papel": "Gerente de Projetos", "nome": "Deltrano", "email": "deltrano@sankhya.com.br"}
+  ],
+  "premissas": null,
+  "testes": null
+}
